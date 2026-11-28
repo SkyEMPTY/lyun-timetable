@@ -1,0 +1,53 @@
+﻿alarm_clock_upgrade_1	铜制齿轮	闹钟的产量翻倍	300	alarm_clock	1	D:alarm_clock
+alarm_clock_upgrade_2	精密弹簧	闹钟的产量再次翻倍	1000	alarm_clock	5	D:alarm_clock
+alarm_clock_upgrade_3	原子钟同步	闹钟的产量再次翻倍	5000	alarm_clock	25	D:alarm_clock
+graphics_card_upgrade_1	超频模式	显卡的产量翻倍	8000	graphics_card	1	D:graphics_card
+graphics_card_upgrade_2	液冷散热	显卡的产量再次翻倍	30000	graphics_card	5	D:graphics_card
+graphics_card_upgrade_3	量子计算核心	显卡的产量再次翻倍	100000	graphics_card	25	D:graphics_card
+cpu_upgrade_1	多核处理	CPU的产量翻倍	30000	cpu	1	D:cpu
+cpu_upgrade_2	超线程技术	CPU的产量再次翻倍	100000	cpu	5	D:cpu
+cpu_upgrade_3	神经网络芯片	CPU的产量再次翻倍	1000000	cpu	25	D:cpu
+genshin_upgrade_1	启动优化	原神的产量翻倍	1000000	genshin_impact	1	D:genshin_impact
+genshin_upgrade_2	内存优化	原神的产量再次翻倍	10000000	genshin_impact	5	D:genshin_impact
+genshin_upgrade_3	云端同步	原神的产量再次翻倍	100000000	genshin_impact	10	D:genshin_impact
+genshin_upgrade_4	元素共鸣	原神的产量再次翻倍	1000000000	genshin_impact	25	D:genshin_impact
+click_upgrade_1	更好的手指	点击力量增加每秒产量的1%	100			C:0.01
+click_upgrade_2	机械手套	点击力量再增加每秒产量的1%	5000			C:0.01
+click_upgrade_3	神经接口	点击力量再增加每秒产量的1%	50000			C:0.01
+click_upgrade_4	意念点击	点击力量再增加每秒产量的2%	5000000			C:0.02
+combo_cpu_gpu	CPU-GPU协同	CPU和显卡的产量都增加50%	100000			B:cpu:0.5;B:graphics_card:0.5
+combo_genshin_cpu	原神-CPU联动	原神和CPU的产量都增加50%	1000000			B:genshin_impact:0.5;B:cpu:0.5
+combo_genshin_gpu	原神-显卡联动	原神和显卡的产量都增加50%	1000000			B:genshin_impact:0.5;B:graphics_card:0.5
+combo_genshin_trinity	三位一体优化	原神、CPU和显卡的产量都增加100%	5000000			B:genshin_impact:1.0;B:cpu:1.0;B:graphics_card:1.0
+global_efficiency	系统优化	所有建筑的产量增加10%	1000000			G:0.1
+global_efficiency_2	深度优化	所有建筑的产量再增加20%	100000000			G:0.2
+prism_upgrade_1	光谱分析	三棱镜的产量翻倍	5000000	prism	1	D:prism
+prism_upgrade_2	彩虹强化	三棱镜的产量再次翻倍	50000000	prism	5	D:prism
+prism_upgrade_3	全息投影	三棱镜的产量再次翻倍	500000000	prism	25	D:prism
+time_resistor_upgrade_1	超导材料	时间电阻的产量翻倍	100000000	time_resistor	1	D:time_resistor
+time_resistor_upgrade_2	量子隧道	时间电阻的产量再次翻倍	1000000000	time_resistor	5	D:time_resistor
+time_resistor_upgrade_3	时空扭曲	时间电阻的产量再次翻倍	10000000000	time_resistor	25	D:time_resistor
+grandmother_clock_upgrade_1	黄金齿轮	祖母钟的产量翻倍	2000000000	grandmother_clock	1	D:grandmother_clock
+grandmother_clock_upgrade_2	水晶摆锤	祖母钟的产量再次翻倍	20000000000	grandmother_clock	5	D:grandmother_clock
+grandmother_clock_upgrade_3	永动机制	祖母钟的产量再次翻倍	200000000000	grandmother_clock	25	D:grandmother_clock
+schrodinger_box_upgrade_1	观测优化	薛定谔的猫箱的产量翻倍	50000000000	schrodinger_box	1	D:schrodinger_box
+schrodinger_box_upgrade_2	叠加增强	薛定谔的猫箱的产量再次翻倍	500000000000	schrodinger_box	5	D:schrodinger_box
+schrodinger_box_upgrade_3	平行宇宙	薛定谔的猫箱的产量再次翻倍	5000000000000	schrodinger_box	25	D:schrodinger_box
+recursive_copier_upgrade_1	复制优化	递归复制机的产量翻倍	1500000000000	recursive_copier	1	D:recursive_copier
+recursive_copier_upgrade_2	自我进化	递归复制机的产量再次翻倍	15000000000000	recursive_copier	5	D:recursive_copier
+recursive_copier_upgrade_3	无限递归	递归复制机的产量再次翻倍	150000000000000	recursive_copier	25	D:recursive_copier
+js_console_upgrade_1	代码优化	JavaScript Console的产量翻倍	50000000000000	js_console	1	D:js_console
+js_console_upgrade_2	编译加速	JavaScript Console的产量再次翻倍	500000000000000	js_console	5	D:js_console
+js_console_upgrade_3	AI助手	JavaScript Console的产量再次翻倍	5000000000000000	js_console	25	D:js_console
+save_editor_upgrade_1	内存扩展	存档读取器的产量翻倍	5000000000000000	save_editor	1	D:save_editor
+save_editor_upgrade_2	并行处理	存档读取器的产量再次翻倍	50000000000000000	save_editor	5	D:save_editor
+save_editor_upgrade_3	时间线操控	存档读取器的产量再次翻倍	500000000000000000	save_editor	25	D:save_editor
+fourth_wall_breaker_upgrade_1	现实破碎	第四面墙粉碎器的产量翻倍	500000000000000000	fourth_wall_breaker	1	D:fourth_wall_breaker
+fourth_wall_breaker_upgrade_2	维度穿越	第四面墙粉碎器的产量再次翻倍	5000000000000000000	fourth_wall_breaker	5	D:fourth_wall_breaker
+fourth_wall_breaker_upgrade_3	元游戏掌控	第四面墙粉碎器的产量再次翻倍	50000000000000000000	fourth_wall_breaker	25	D:fourth_wall_breaker
+real_time_machine_upgrade_1	时空校准	真正的时光机的产量翻倍	50000000000000000000	real_time_machine	1	D:real_time_machine
+real_time_machine_upgrade_2	因果修正	真正的时光机的产量再次翻倍	500000000000000000000	real_time_machine	5	D:real_time_machine
+real_time_machine_upgrade_3	完美修复	真正的时光机的产量再次翻倍	5000000000000000000000	real_time_machine	25	D:real_time_machine
+recursive_boost	递归优化	递归复制机的效率增长速度翻倍	10000000000000	recursive_copier	10	R
+combo_prism_resistor	光电耦合	三棱镜与时间电阻的产量各增加50%	50000000			B:prism:0.5;B:time_resistor:0.5
+combo_js_save	回溯编译	JavaScript Console 与 存档读取器的产量各增加50%	50000000000000			B:js_console:0.5;B:save_editor:0.5

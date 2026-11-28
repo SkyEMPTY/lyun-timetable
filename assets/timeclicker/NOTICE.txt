@@ -1,0 +1,9 @@
+﻿时光机修复计划 / Time Clicker
+来源：https://github.com/raricycms/time-clicker
+作者：raricycms
+
+本 App 内使用该项目的前端静态资源，作为离线学习与娱乐用途。
+项目仓库未附带独立的 LICENSE 文件；此处保留来源与作者信息。
+如作者要求移除，请删除 assets/timeclicker 并从摸鱼模块移除入口。
+
+本 App 不会联网、不会展示广告；游戏进度保存在本机 WebView 存储中。

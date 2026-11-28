@@ -1,0 +1,18 @@
+# Build outputs
+build/
+dist/
+*.apk
+*.idsig
+*.aab
+
+# Signing material
+keystore.jks
+*.jks
+*.keystore
+keystore.properties
+
+# Local caches
+.gradle/
+.idea/
+*.iml
+.DS_Store

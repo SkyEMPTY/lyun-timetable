@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">龙院课表</string>
+    <string name="school_name">龙岩学院</string>
+    <string name="jw_url">https://jw.lyun.edu.cn/jwglxt/xtgl/login_slogin.html</string>
+    <string name="accessibility_service_description">龙院课表连点器：按设定的屏幕坐标循环模拟点击。只在用户主动开启并开始后运行，不读取屏幕内容。</string>
+</resources>
