@@ -11,6 +11,26 @@
 
 ---
 
+## 开源来源与许可证
+
+本项目包含或参考了以下第三方资源。各资源版权归原作者所有，使用时请遵守对应许可证。
+
+| 资源 | 用途 | 许可证 | 来源 |
+| --- | --- | --- | --- |
+| Coopanion / Pal-AI-Lab | 大肥鱼 Live2D 框架、模型与动作素材 | AGPL-3.0-or-later | 许可证全文见 [`assets/Coopanion-AGPL-3.0.txt`](assets/Coopanion-AGPL-3.0.txt) |
+| dsh-pet-dafeiyu | 大肥鱼互动语音 `click1–5 / cheer1 / angry1 / love1` | MIT | [bauerelizabeth07139/dsh-pet-dafeiyu](https://github.com/bauerelizabeth07139/dsh-pet-dafeiyu)，许可证见 `assets/voice/LICENSE-dsh-pet-dafeiyu.txt` |
+| couy | 《轮回勇者传说》离线放置游戏 | MIT | [Firfr/couy](https://github.com/Firfr/couy)，许可证见 `assets/couy/LICENSE` |
+| time-clicker | 《时光机修复计划》离线点击游戏 | 原仓库未附独立许可证 | [raricycms/time-clicker](https://github.com/raricycms/time-clicker)，来源与作者说明见 `assets/timeclicker/NOTICE.txt` |
+| Word-Force | 背单词升级/降级思路与离线词库数据 | MIT | [Aoi0420/Word-Force](https://github.com/Aoi0420/Word-Force) |
+| Freesound · the_very_Real_Horst | 木鱼单次敲击音效 | CC BY 4.0 | Freesound 音效 `Fischtrommel_Muyu`，作者 the_very_Real_Horst |
+| Collins COBUILD (CN) | 离线柯林斯词典数据 | 用户提供，版权归 Collins | 仅用于本地查词，不随项目再授权 |
+| Apache PDFBox-Android | PDF 课表解析 | Apache-2.0 | [TomRoush/PdfBox-Android](https://github.com/TomRoush/PdfBox-Android) |
+| Bouncy Castle | 加密/证书支持 | MIT | [bcprov-jdk15to18](https://www.bouncycastle.org/) |
+
+> 如果你要再分发本项目的 APK 或素材，请同时保留上述来源与许可证信息；AGPL-3.0 素材还要求遵循其网络分发/源码提供条款。
+
+---
+
 ## 版本号规则
 
 版本号固定为 `2.<功能位>.<修复位>`：
@@ -20,7 +40,7 @@
 - **修复位**：修 BUG、调数值、改 UI、改文案、打包修正只增加这一位，例如 2.9.0 → 1.9.26；
 - 不因为小改动升到 3.x，也不再用跳版本表示“大更新”。
 
-当前版本：**1.9.26**。
+当前版本：**2.1.3**。
 
 ---
 
@@ -146,7 +166,8 @@ adb install -r dist\LYUN-Timetable-v1.9.26.apk
   - 内置默认、CET-4、CET-6、高考、中考五个离线词库
   - 英选中答题；答对升级，答错降级，Lv.7 视为已掌握
   - 显示已掌握进度、今日答对/答错
-  - 支持错题复习和切换词库\n  - 顶部“搜索”可按英文或中文查当前词库；词条可跳转柯林斯在线词典\n  - 已内置用户提供的 Collins COBUILD (CN) 离线词库，共 34,414 个词条；首次查词会解压约 45MB 数据库
+  - 支持错题复习和切换词库
+  - 顶部“搜索”可按英文或中文查当前词库；词条可跳转柯林斯在线词典\n  - 已内置用户提供的 Collins COBUILD (CN) 离线词库，共 34,414 个词条；首次查词会解压约 45MB 数据库
   - 学习进度按词库保存在本机
   - 词库数据来自 Word-Force，MIT License，版权归 Aoi0420
 - 备忘：
