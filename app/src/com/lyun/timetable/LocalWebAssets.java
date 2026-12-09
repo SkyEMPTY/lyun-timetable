@@ -16,10 +16,15 @@ public final class LocalWebAssets {
     private LocalWebAssets() {
     }
 
+    public static void reset(Context context, String assetDir) {
+        delete(new File(context.getFilesDir(), "webgame_" + assetDir));
+    }
+
     public static File install(Context context, String assetDir) throws IOException {
         File target = new File(context.getFilesDir(), "webgame_" + assetDir);
         File index = new File(target, "index.html");
-        if (index.isFile() && index.length() > 100) return target;
+        if (index.isFile() && index.length() > 100
+                && new File(target, "assets").isDirectory()) return target;
         delete(target);
         if (!target.mkdirs() && !target.isDirectory()) {
             throw new IOException("无法创建游戏目录");

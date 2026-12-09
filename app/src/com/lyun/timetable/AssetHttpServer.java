@@ -23,13 +23,20 @@ import java.util.concurrent.TimeUnit;
 public final class AssetHttpServer implements Closeable {
 
     private final AssetManager assets;
+    private final java.io.File fileRoot;
     private volatile ServerSocket server;
     private volatile int port;
     private volatile boolean closed;
     private Thread thread;
 
     public AssetHttpServer(Context context, int preferredPort) throws IOException {
+        this(context, preferredPort, null);
+    }
+
+    public AssetHttpServer(Context context, int preferredPort, java.io.File fileRoot)
+            throws IOException {
         this.assets = context.getApplicationContext().getAssets();
+        this.fileRoot = fileRoot;
         final CountDownLatch ready = new CountDownLatch(1);
         final IOException[] failure = new IOException[1];
         thread = new Thread(() -> {
@@ -117,9 +124,23 @@ public final class AssetHttpServer implements Closeable {
                 return;
             }
             byte[] body;
-            try (InputStream asset = assets.open(path)) {
-                body = readAll(asset);
+            try {
+                if (fileRoot != null) {
+                    java.io.File file = new java.io.File(fileRoot, path);
+                    String base = fileRoot.getCanonicalPath();
+                    if (!file.getCanonicalPath().startsWith(base)) {
+                        throw new IOException("outside root");
+                    }
+                    try (InputStream fin = new java.io.FileInputStream(file)) {
+                        body = readAll(fin);
+                    }
+                } else {
+                    try (InputStream asset = assets.open(path)) {
+                        body = readAll(asset);
+                    }
+                }
             } catch (IOException e) {
+                android.util.Log.e("AssetHttp", "404 [" + path + "] " + e);
                 writeError(socket.getOutputStream(), 404, "Not Found");
                 return;
             }

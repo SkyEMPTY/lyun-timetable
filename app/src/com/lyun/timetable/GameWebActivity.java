@@ -7,6 +7,9 @@ import android.os.Bundle;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.webkit.ConsoleMessage;
+import android.webkit.WebChromeClient;
+import android.webkit.WebResourceError;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -28,6 +31,7 @@ public abstract class GameWebActivity extends Activity {
     private AssetHttpServer server;
     private WebView webView;
     private ProgressBar progress;
+    private String gameUrl;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,10 +56,18 @@ public abstract class GameWebActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
         webView.setWebViewClient(new WebViewClient() {
             @Override
+            public void onPageStarted(WebView view, String url, android.graphics.Bitmap favicon) {
+                android.util.Log.d("GameWeb", "start " + url);
+            }
+
+            @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
+                android.util.Log.d("GameWeb", "finish " + url);
                 if (progress != null) progress.setVisibility(View.GONE);
             }
+
+
 
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, String url) {
@@ -64,11 +76,29 @@ public abstract class GameWebActivity extends Activity {
             }
 
             @Override
+            public void onReceivedError(WebView view, WebResourceRequest request,
+                                        WebResourceError error) {
+                android.util.Log.e("GameWeb", "load error " + request.getUrl()
+                        + " " + error.getErrorCode() + " " + error.getDescription());
+                if (request.isForMainFrame()) {
+                    Ui.toast(GameWebActivity.this, "游戏加载失败：" + error.getDescription());
+                }
+            }
+
+            @Override
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if ("127.0.0.1".equals(uri.getHost())) return null;
                 return new WebResourceResponse("text/plain", "UTF-8",
                         new ByteArrayInputStream(new byte[0]));
+            }
+        });
+        webView.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onConsoleMessage(ConsoleMessage message) {
+                android.util.Log.d("GameWeb", message.message()
+                        + " @" + message.sourceId() + ":" + message.lineNumber());
+                return true;
             }
         });
         root.addView(webView, new FrameLayout.LayoutParams(
@@ -107,8 +137,19 @@ public abstract class GameWebActivity extends Activity {
 
         setContentView(root);
         try {
-            server = new AssetHttpServer(this, "couy".equals(gameId()) ? 17654 : 17655);
-            webView.loadUrl(server.url(gameId() + "/index.html"));
+            int port = "couy".equals(gameId()) ? 17654
+                    : "liferestart".equals(gameId()) ? 17656 : 17655;
+            java.io.File fileRoot = null;
+            String indexPath = gameId() + "/index.html";
+            if ("liferestart".equals(gameId())) {
+                LocalWebAssets.reset(this, "liferestart");
+                fileRoot = LocalWebAssets.install(this, "liferestart");
+                indexPath = "index.html";
+            }
+            server = new AssetHttpServer(this, port, fileRoot);
+            gameUrl = server.url(indexPath);
+            android.util.Log.d("GameWeb", "loading " + gameUrl);
+            webView.loadUrl(gameUrl);
         } catch (Exception e) {
             Ui.toast(this, "本地游戏服务启动失败：" + e.getMessage());
         }
@@ -131,7 +172,7 @@ public abstract class GameWebActivity extends Activity {
                     webView.clearCache(true);
                     webView.clearHistory();
                     webView.clearFormData();
-                    if (server != null) webView.loadUrl(server.url(gameId() + "/index.html"));
+                    if (server != null && gameUrl != null) webView.loadUrl(gameUrl);
                     Ui.toast(this, "已清除" + gameTitle() + "缓存");
                 });
     }

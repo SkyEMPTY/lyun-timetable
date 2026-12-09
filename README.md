@@ -19,6 +19,7 @@
 | --- | --- | --- | --- |
 | Coopanion / Pal-AI-Lab | 大肥鱼 Live2D 框架、模型与动作素材 | AGPL-3.0-or-later | 许可证全文见 [`assets/Coopanion-AGPL-3.0.txt`](assets/Coopanion-AGPL-3.0.txt) |
 | dsh-pet-dafeiyu | 大肥鱼互动语音 `click1–5 / cheer1 / angry1 / love1` | MIT | [bauerelizabeth07139/dsh-pet-dafeiyu](https://github.com/bauerelizabeth07139/dsh-pet-dafeiyu)，许可证见 `assets/voice/LICENSE-dsh-pet-dafeiyu.txt` |
+| SkyZengLu/liferestart-skyzl | 《人生重开模拟器》多路线离线版 | MIT | [SkyZengLu/liferestart-skyzl](https://github.com/SkyZengLu/liferestart-skyzl)，许可证打包在 `assets/liferestart.zip` 内 |
 | couy | 《轮回勇者传说》离线放置游戏 | MIT | [Firfr/couy](https://github.com/Firfr/couy)，许可证见 `assets/couy/LICENSE` |
 | time-clicker | 《时光机修复计划》离线点击游戏 | 原仓库未附独立许可证 | [raricycms/time-clicker](https://github.com/raricycms/time-clicker)，来源与作者说明见 `assets/timeclicker/NOTICE.txt` |
 | Word-Force | 背单词升级/降级思路与离线词库数据 | MIT | [Aoi0420/Word-Force](https://github.com/Aoi0420/Word-Force) |
@@ -40,7 +41,7 @@
 - **修复位**：修 BUG、调数值、改 UI、改文案、打包修正只增加这一位，例如 2.9.0 → 1.9.26；
 - 不因为小改动升到 3.x，也不再用跳版本表示“大更新”。
 
-当前版本：**2.1.3**。
+当前版本：**2.2.0**。
 
 ---
 
@@ -153,6 +154,7 @@ adb install -r dist\LYUN-Timetable-v1.9.26.apk
   - 不做假入口；需要单独按平台逆向适配，优先做一个平台更现实
 - **轮回勇者传说**：内置 MIT 开源的 couy 刷装备放置游戏，使用本地静态资源离线运行，不含广告与统计脚本；游戏进度保存在 WebView 本地存储。项目来源：https://github.com/Firfr/couy（MIT License）
 - **时间点击器**：离线内置 raricycms/time-clicker《时光机修复计划》静态资源，项目来源：https://github.com/raricycms/time-clicker；保留作者与来源说明，仅用于学习/娱乐，不联网、不加广告。
+- **人生重开**：离线内置 SkyZengLu/liferestart-skyzl 多路线版，含经典/名人模式、稀有天赋、修仙与驭鬼者路线；项目来源：https://github.com/SkyZengLu/liferestart-skyzl（MIT）。
 - **摸鱼**：
   - 摸鱼首页是三个 **等大按钮**：2048 / 电子木鱼 / 每日占卜
   - **2048**：点击按钮进入棋盘；左上角“退出 2048”回摸鱼首页

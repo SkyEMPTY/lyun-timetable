@@ -132,7 +132,18 @@ public class SlackPage extends FrameLayout {
                                 host.startActivity(new Intent(host, CouyActivity.class))),
                 featureParams(6, 0));
 
-        TextView hint = Ui.text(host, "六个入口；轮回勇者传说为 MIT 开源离线游戏", 9.4f, 0xFF9A6A35, false);
+        LinearLayout row4 = new LinearLayout(host);
+        row4.setOrientation(LinearLayout.HORIZONTAL);
+        LinearLayout.LayoutParams r4lp = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, Ui.dp(host, 118));
+        r4lp.topMargin = Ui.dp(host, 10);
+        content.addView(row4, r4lp);
+        row4.addView(featureCard("生", "人生重开", "多路线 · 离线人生模拟",
+                        0xFFB56576, 0xFFFCEBEF, () ->
+                                host.startActivity(new Intent(host, LifeRestartActivity.class))),
+                featureParams(0, 0));
+
+        TextView hint = Ui.text(host, "七个入口；轮回勇者、人生重开为 MIT 开源离线游戏", 9.4f, 0xFF9A6A35, false);
         hint.setGravity(Gravity.CENTER);
         LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
