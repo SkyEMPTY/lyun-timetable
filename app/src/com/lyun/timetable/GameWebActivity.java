@@ -129,6 +129,28 @@ public abstract class GameWebActivity extends Activity {
         clp.topMargin = Ui.dp(this, 9);
         root.addView(clear, clp);
 
+        if ("liferestart".equals(gameId())) {
+            TextView secret = Ui.text(this, "人生重开", 10.5f, 0xFFF4F6FA, true);
+            secret.setGravity(Gravity.CENTER);
+            secret.setPadding(Ui.dp(this, 12), 0, Ui.dp(this, 12), 0);
+            secret.setBackground(Ui.ripple(0x55000000, 99, 0x44FFFFFF));
+            secret.setLongClickable(true);
+            secret.setOnLongClickListener(v -> {
+                if (webView != null) {
+                    webView.evaluateJavascript(
+                            "try{localStorage.setItem('cheatmode','aaaxingnai5bot')}catch(e){};location.reload();",
+                            null);
+                }
+                Ui.toast(this, "已解锁「我的命运我做主」隐藏模式");
+                return true;
+            });
+            FrameLayout.LayoutParams tlp = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.WRAP_CONTENT, Ui.dp(this, 34));
+            tlp.gravity = Gravity.TOP | Gravity.CENTER_HORIZONTAL;
+            tlp.topMargin = Ui.dp(this, 10);
+            root.addView(secret, tlp);
+        }
+
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setIndeterminate(true);
         progress.setProgressTintList(android.content.res.ColorStateList.valueOf(0xFF7FA7FF));

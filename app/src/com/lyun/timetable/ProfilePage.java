@@ -131,7 +131,7 @@ public class ProfilePage extends FrameLayout {
 
         addSection(root, "关于");
         LinearLayout about = menu();
-        about.addView(row(IconView.Kind.INFO, "关于龙院课表", "版本 2.2.0 · 非官方客户端", null,
+        about.addView(row(IconView.Kind.INFO, "关于龙院课表", "版本 2.2.1 · 非官方客户端", null,
                 v -> showAbout()));
         divider(about);
         about.addView(row(IconView.Kind.PLACE, "数据来源", "龙岩学院教务系统", null,
@@ -283,7 +283,7 @@ public class ProfilePage extends FrameLayout {
     }
 
     private void showAbout() {
-        String msg = "龙院课表 2.2.0\n\n"
+        String msg = "龙院课表 2.2.1\n\n"
                 + "一个为龙岩学院同学准备的第三方课程表工具。\n\n"
                 + "• 统一导入：融合门户 / JSON / PDF\n"
                 + "• 按自定义时间提前提醒课程、教师、时间和教室\n"

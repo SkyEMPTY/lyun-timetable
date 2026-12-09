@@ -26,7 +26,7 @@ Write-Host "[2/7] aapt2 link"
 & "$bt\aapt2.exe" link -o "$build\base.apk" -I $androidJar `
     --manifest "$app\AndroidManifest.xml" --java "$build\gen" `
     --min-sdk-version 26 --target-sdk-version 35 `
-    --version-code 116 --version-name "2.2.0" --auto-add-overlay `
+    --version-code 117 --version-name "2.2.1" --auto-add-overlay `
     -A "$assets" "$build\res.zip"
 if ($LASTEXITCODE -ne 0) { throw "aapt2 link failed" }
 
@@ -77,7 +77,7 @@ if (-not (Test-Path $ks)) {
         -dname "CN=LYUN Timetable, OU=Student Project, O=LYUN, L=Longyan, ST=Fujian, C=CN"
     if ($LASTEXITCODE -ne 0) { throw "keytool failed" }
 }
-$apk = Join-Path $dist "LYUN-Timetable-v2.2.0.apk"
+$apk = Join-Path $dist "LYUN-Timetable-v2.2.1.apk"
 & "$bt\apksigner.bat" sign --ks $ks --ks-key-alias lyun --ks-pass pass:lyun2026 `
     --key-pass pass:lyun2026 --out $apk "$build\aligned.apk"
 if ($LASTEXITCODE -ne 0) { throw "apksigner failed" }
